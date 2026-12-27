@@ -11,7 +11,7 @@ othernames=input("Othernames: ")
 gender=input("Gender(M=male/F=female): ")
 print("The following procedure will enable you to select a school")
 while True:
-    prompt1="The schools available are\n\t-Pope John SHS\n\t-GHanass SHS\n\t-New Juaben SHS"
+    prompt1="The schools available are\n\t-Pope John SHS\n\t-Ghanass SHS\n\t-New Juaben SHS"
     prompt1+="\nEnter the school of your choice: "
     schoolSelection=input(prompt1)
     
@@ -36,7 +36,7 @@ while True:
     
     def home_econs_courses():                             #function definition for reusability of a Home Economics electives under Home Economics schools
         """This prints out courses under home econs program"""
-        home_econs_courses=['Chemistry','Physics','Biology']
+        home_econs_courses=['Clothing and Textile','Food','French']
         for home_econs_course in home_econs_courses:
             print(f"\t-{home_econs_course.title()}")
 
@@ -66,81 +66,89 @@ while True:
 #General Arts(courses)-English, Core Maths, Social Studies, Integrated Science, Elective Maths, History, Government
 
 #In the conditional block below, functions are called when they are to be used under certain conditions specific to certain options below.
-    if schoolSelection=='Pope John SHS':                                   
-        prompt2=f"The Programs available in {schoolSelection} are\n\tGeneral Science\n\tGeneral Arts\n\tHome Economics"
-        prompt2+="\nEnter the program of your choice: "
-        programSelection=input(prompt2)
-        print(f"These are all the courses under {programSelection}")
-        print(f"Below are Core Subjects offered by {programSelection}")
-        core_subjects()
-        print(f"Below are Elective Subjects offered by {programSelection}")
-        if programSelection=='General Science':
-            science_courses()
-        elif programSelection=='General Arts':
-            art_courses()
-        elif programSelection=='Home Economics':
-            home_econs_courses()
-        else:
-            print("Invalid Program Selection")
-
-        receipt()
-        break
+    if schoolSelection=='Pope John SHS':
+        while True:
+            prompt2=f"The Programs available in {schoolSelection} are\n\tGeneral Science\n\tGeneral Arts\n\tHome Economics"
+            prompt2+="\nEnter the program of your choice: "
+            programSelection=input(prompt2)
+            print(f"These are all the courses under {programSelection}")
+            print(f"Below are Core Subjects offered by {programSelection}")
+            core_subjects()
+            print(f"Below are Elective Subjects offered by {programSelection}")
+            if programSelection=='General Science':
+                science_courses()
+                receipt()
+            elif programSelection=='General Arts':
+                art_courses()
+                receipt()
+            elif programSelection=='Home Economics':
+                home_econs_courses()
+                receipt()
+            else:
+                print("Invalid Program Selection")
+                continue
+                break
+            break
     
     elif schoolSelection=='Ghanass SHS':
-        prompt2=f"The Programs available in {schoolSelection} are\n\tGeneral Science\n\tGeneral Arts"
-        prompt2+="\nEnter the program of your choice: "
-        programSelection=input(prompt2)
-        
-        if programSelection=='General Science':
+        while True:
+            prompt2=f"The Programs available in {schoolSelection} are\n\tGeneral Science\n\tGeneral Arts"
+            prompt2+="\nEnter the program of your choice: "
+            programSelection=input(prompt2)
             print(f"These are all the courses under {programSelection}")
             print(f"Below are Core Subjects offered by {programSelection}")
             core_subjects()
             print(f"Below are Elective Subjects offered by {programSelection}")
-            science_courses()
-        elif programSelection=='General Arts':
-            print(f"These are all the courses under {programSelection}")
-            print(f"Below are Core Subjects offered by {programSelection}")
-            core_subjects()
-            print(f"Below are Elective Subjects offered by {programSelection}")
-            art_courses()
-        elif programSelection=='Home Economics':
-            print(f"{programSelection} is not offered in {schoolSelection}")
-        else:
-            print("Invalid Program Selection")
-
-        receipt()
-        break
+            if programSelection=='General Science':
+                science_courses()
+                receipt()
+            elif programSelection=='General Arts':
+                art_courses()
+                receipt()
+            elif programSelection=='Home Economics':
+               print(f"{programSelection} is not offered in {schoolSelection}")
+            else:
+                print("Invalid Program Selection")
+                continue
+                break
+            break
     
     elif schoolSelection=='New Juaben SHS':
-        prompt2=f"The Programs available in {schoolSelection} are\n\tGeneral Arts\n\tHome Economics"
-        prompt2+="\nEnter the program of your choice: "
-        programSelection=input(prompt2)
-        
-        if programSelection=='General Science':
-            print(f"{programSelection} is not offered in {schoolSelection}")
-        elif programSelection=='General Arts':
+        while True:
+            prompt2=f"The Programs available in {schoolSelection} are\n\tHome Economics\n\tGeneral Arts"
+            prompt2+="\nEnter the program of your choice: "
+            programSelection=input(prompt2)
             print(f"These are all the courses under {programSelection}")
             print(f"Below are Core Subjects offered by {programSelection}")
             core_subjects()
             print(f"Below are Elective Subjects offered by {programSelection}")
-            art_courses()
-        elif programSelection=='Home Economics':
-            print(f"These are all the courses under {programSelection}")
-            core_subjects()
-            home_econs_courses()
-        else:
-            print("Invalid Program Selection")
-
-        receipt()
-        break
-    
-    elif schoolSelection=='none':
+            if programSelection=='General Science':
+                print(f"{programSelection} is not offered in {schoolSelection}")
+            elif programSelection=='General Arts':
+                art_courses()
+                receipt()
+            elif programSelection=='Home Economics':
+                home_econs_courses()
+                receipt()
+            else:
+                print("Invalid Program Selection")
+                continue
+                break
+            break
+    else:
+        print("Invalid School Selection")
         continue
+    break
 
 
 
 
 #Receipt done...
+#School validation done
+#Program validation done
+
+#Unavailable programs not offered in various schools should have a continue statement 
+#to select program again instead of generate an unuseful receipt to the user.
 
     
 

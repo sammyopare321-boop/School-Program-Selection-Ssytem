@@ -11,7 +11,7 @@ othernames=input("Othernames: ")
 gender=input("Gender(M=male/F=female): ")
 print("The following procedure will enable you to select a school")
 while True:
-    prompt1="The schools available are\n\t-Pope John SHS\n\t-Ghanass SHS\n\t-New Juaben SHS"
+    prompt1="The schools available are\n\t-Pope John SHS\n\t-GHanass SHS\n\t-New Juaben SHS"
     prompt1+="\nEnter the school of your choice: "
     schoolSelection=input(prompt1)
     
@@ -106,7 +106,8 @@ while True:
                 art_courses()
                 receipt()
             elif programSelection=='Home Economics':
-               print(f"{programSelection} is not offered in {schoolSelection}")
+                print(f"{programSelection} is not offered in {schoolSelection}")
+                continue
             else:
                 print("Invalid Program Selection")
                 continue
@@ -124,6 +125,7 @@ while True:
             print(f"Below are Elective Subjects offered by {programSelection}")
             if programSelection=='General Science':
                 print(f"{programSelection} is not offered in {schoolSelection}")
+                continue
             elif programSelection=='General Arts':
                 art_courses()
                 receipt()
@@ -146,9 +148,6 @@ while True:
 #Receipt done...
 #School validation done
 #Program validation done
-
-#Unavailable programs not offered in various schools should have a continue statement 
-#to select program again instead of generate an unuseful receipt to the user.
 
     
 
